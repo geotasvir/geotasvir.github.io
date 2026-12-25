@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>GeoTasvir — sun'iy yo'ldosh suratini GeoTIFF qilib yuklab olish | Sentinel-2, Esri, Wayback</title>
+<link rel="canonical" href="https://geotasvir.github.io/">
+<meta property="og:url" content="https://geotasvir.github.io/">
+<meta property="og:site_name" content="GeoTasvir">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Mamajonov Umidjon (@MamajonovUmidjon)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GeoTasvir", "alternateName": ["Geo Tasvir", "ГеоТасвир", "GeoRasm"], "url": "https://geotasvir.github.io/", "applicationCategory": "GIS", "operatingSystem": "Web", "inLanguage": ["uz", "ru", "en"], "isAccessibleForFree": true, "description": "Sun'iy yo'ldosh va xarita suratlarini koordinatali GeoTIFF qilib yuklab olish, Sentinel-2/Landsat bandlari, NDVI, DEM, O'zbekiston chegaralari.", "author": {"@type": "Person", "name": "Mamajonov Umidjon", "url": "https://t.me/MamajonovUmidjon"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<meta name="description" content="Bepul onlayn vosita: Esri, Wayback va Sentinel sun'iy yo'ldosh suratlarini koordinatali GeoTIFF qilib yuklab olish, dala konturini chizish, maydonni o'lchash, Sentinel-2 va Landsat bandlarini olish, NDVI. Скачать спутниковые снимки в GeoTIFF. Download satellite imagery as GeoTIFF.">
+<meta name="keywords" content="GeoTIFF, sun'iy yo'ldosh surati, Sentinel-2, Landsat, NDVI, dala konturi, ArcGIS, QGIS, Esri Wayback, спутниковый снимок, GeoTIFF скачать">
+<meta property="og:title" content="GeoTasvir — xaritadan aniq rasm">
+<meta property="og:description" content="Sun'iy yo'ldosh suratlarini koordinatali GeoTIFF qilib yuklab olish, kontur chizish, Sentinel-2 / Landsat bandlari va NDVI.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"%3E%3Cg transform="translate(32 32) rotate(-25)"%3E%3Cellipse rx="30" ry="9" fill="none" stroke="#2aa6a0" stroke-width="2.2"/%3E%3C/g%3E%3Ccircle cx="32" cy="32" r="24" fill="#ffffff" stroke="#1d4e9e" stroke-width="2.2"/%3E%3CclipPath id="f"%3E%3Ccircle cx="32" cy="32" r="23"/%3E%3C/clipPath%3E%3Cg clip-path="url(#f)"%3E%3Cpath d="M21.6,34.0L18.2,31.5L17.4,32.2L15.9,29.4L16.6,28.1L14.1,26.5L13.7,25.6L12.6,25.8L12.1,26.6L10.9,26.6L9.9,27.5L9.0,29.5L8.8,33.0L9.2,35.4L12.3,39.2L12.3,41.2L13.9,45.1L13.7,46.1L15.7,49.2L17.7,51.2L19.8,52.4L20.5,52.5L20.9,52.3L20.7,51.8L21.2,51.9L21.6,51.8L21.0,50.9L22.8,50.5L21.8,47.9L22.3,46.9L25.7,45.1L26.8,43.0L24.2,43.0L23.6,42.5L21.8,39.2L21.1,34.2L21.3,35.3L21.8,34.7L21.6,35.2L23.7,40.6L23.8,42.1L28.3,41.2L30.4,39.3L29.3,38.4L29.1,37.5L28.2,38.4L27.4,38.3L27.3,37.4L27.0,37.8L26.3,36.3L26.6,35.6L28.5,37.4L29.2,37.2L29.5,37.8L31.1,38.2L32.9,38.0L34.5,39.8L35.4,39.5L35.8,41.6L37.6,44.3L38.5,43.3L38.5,41.2L40.7,38.5L42.2,37.5L43.2,38.4L43.6,39.7L44.8,39.2L45.4,40.8L45.3,42.0L46.1,42.4L46.6,43.4L47.5,43.4L47.2,42.3L45.7,41.5L45.8,39.9L47.3,40.2L47.6,40.7L48.7,38.9L48.3,37.7L47.1,36.6L47.6,35.4L48.2,35.7L49.4,33.7L49.9,30.6L49.3,29.3L48.2,28.7L48.4,27.4L47.6,27.9L47.1,27.6L47.2,26.5L47.5,26.3L47.7,27.0L48.3,26.0L49.6,27.5L49.8,26.8L48.5,25.5L48.5,23.0L47.5,20.7L46.1,19.3L45.1,19.9L44.1,17.9L44.3,16.1L42.9,14.4L45.6,16.7L47.1,17.2L45.7,15.7L43.9,14.8L43.6,13.9L42.0,12.6L41.4,12.8L40.6,11.7L39.9,11.5L40.2,12.0L39.7,12.8L40.4,13.4L40.4,14.1L39.8,14.2L39.9,14.7L38.9,15.5L39.4,15.8L38.9,16.3L39.3,16.6L38.0,16.3L37.7,17.0L36.7,17.3L36.5,16.6L35.3,16.5L35.4,17.0L34.4,17.9L34.6,18.3L33.9,18.5L34.3,19.1L33.3,18.9L33.7,20.7L33.4,21.3L33.1,19.0L32.7,18.9L32.4,19.6L32.7,20.7L31.5,20.0L31.4,20.6L30.4,20.6L30.5,20.3L29.1,20.9L29.3,20.4L28.9,20.2L28.7,21.1L27.4,21.1L27.2,21.6L27.1,20.4L27.8,20.9L28.4,20.3L27.4,19.3L27.5,18.6L26.2,18.5L22.3,19.5L21.6,20.2L21.4,20.8L22.2,20.8L21.4,22.4L22.0,22.5L23.5,21.5L24.1,20.5L25.7,20.0L24.0,21.5L25.1,22.4L24.0,22.2L23.6,23.0L23.3,22.6L22.7,23.4L20.7,22.6L20.8,22.1L21.7,21.4L21.3,21.3L20.2,22.4L19.6,22.0L19.1,22.4L17.8,22.0L17.6,22.4L17.2,21.9L16.9,23.3L16.1,23.9L15.2,22.7L13.6,24.6L13.8,25.6L14.8,26.0L16.7,24.9L17.2,25.5L17.8,25.4L18.2,27.7L17.9,28.8L18.6,28.1L18.9,28.4L18.5,26.1L19.0,25.6L19.5,28.0L19.1,28.5L19.2,30.4L19.8,30.1L20.0,28.9L20.8,29.5L21.7,29.4L20.6,29.7L20.6,31.0L23.0,32.0ZM21.5,29.1L23.0,27.5L23.5,28.0L23.4,28.7L24.2,28.5L23.9,28.0L25.1,28.0L24.2,28.6L25.2,30.3L24.2,30.5L23.4,29.7L22.2,29.7ZM28.8,30.9L28.4,31.8L28.7,33.0L27.6,33.0L27.1,32.6L27.7,31.6L26.9,29.6L27.7,29.0L28.9,28.9L28.8,29.6L27.9,29.9L28.5,31.3ZM23.0,9.9L27.7,9.0L27.2,9.8L26.7,10.1L27.0,10.3L27.8,10.2L27.5,9.8L29.2,10.1L29.1,9.7L29.6,9.6L29.0,9.7L28.7,9.6L29.7,9.3L30.4,9.3L29.8,9.6L30.4,9.7L30.9,10.0L31.0,9.7L31.9,10.0L32.5,9.7L32.2,9.3L35.0,9.6L38.6,11.3L39.0,10.8L39.9,11.2L39.2,10.7L40.9,11.0L40.1,10.2L40.9,10.4L40.5,10.2L38.6,9.8L39.2,9.8L35.7,8.4L30.8,8.0L27.5,8.4L21.9,10.2L19.5,11.5L19.2,11.8L19.1,12.0L19.1,12.0L20.4,11.1L19.2,12.8L25.2,10.1ZM27.7,10.6L28.9,10.4L28.6,10.1L26.8,10.6L25.6,10.7L25.3,10.5L25.7,10.1L23.4,11.2L24.8,11.0L24.0,11.3L24.4,11.5ZM30.5,11.8L30.1,11.6L30.7,11.6L30.5,11.3L29.7,11.5L29.7,11.2L29.5,10.9L28.6,11.3L29.2,11.7L29.4,12.6ZM51.0,39.1L49.0,42.5L49.3,43.6L50.9,42.7L51.7,40.6L51.2,40.2L51.6,39.0ZM48.1,44.4L45.2,43.1L44.4,43.4L46.9,45.4L47.6,45.5ZM29.3,12.6L28.7,11.7L28.0,11.9L28.2,11.6L24.8,12.5L25.1,12.2L24.5,12.5L23.8,12.2L21.4,12.9L20.6,13.8L22.3,13.7L23.9,15.0L23.9,14.7L24.4,14.6L24.0,14.9L28.5,14.4L28.7,13.6L29.0,13.9L29.4,13.5L28.7,13.1ZM24.4,52.6L25.8,53.0L26.3,51.3L26.6,51.4L26.0,50.4L25.5,51.0L24.3,51.1ZM54.4,40.4L51.4,45.5L48.9,48.2L48.0,49.9L51.8,45.6L53.5,42.7L54.2,41.2ZM17.6,21.3L18.7,22.1L19.6,20.1L20.5,19.4L19.6,19.5L19.0,20.7ZM49.6,22.4L50.3,23.7L50.5,25.3L50.2,27.3L50.9,27.8L50.3,26.8L50.7,25.7L51.0,25.9L51.1,24.4Z" fill="#1d4e9e" fill-rule="evenodd"/%3E%3Cpath d="M29.5,31.3L29.8,31.4L29.8,31.1L30.4,30.8L30.8,31.0L30.8,31.4L31.3,31.5L31.8,32.3L32.8,32.8L32.8,33.1L33.3,33.2L33.4,32.4L33.1,32.3L33.5,32.2L33.7,31.6L34.1,31.5L34.1,31.8L34.5,31.8L34.9,31.5L34.5,31.3L34.0,31.3L34.2,31.0L33.6,31.4L33.5,31.7L33.3,31.5L32.9,31.5L32.8,31.2L32.6,31.2L32.6,30.7L32.3,30.4L31.4,30.5L30.4,29.6L29.6,29.8Z" fill="#2aa6a0" stroke="#2aa6a0" stroke-width="1.4" stroke-linejoin="round"/%3E%3C/g%3E%3Cg transform="translate(32 32) rotate(-25)"%3E%3Cpath d="M-30 0A30 9 0 0 0 30 0" fill="none" stroke="#2aa6a0" stroke-width="2.2"/%3E%3Crect x="20" y="3.2" width="6" height="6" rx="1" fill="#2aa6a0" stroke="#ffffff" stroke-width="1.2"/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="css/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="libs/leaflet.css">
+<link rel="stylesheet" href="libs/leaflet-geoman.css">
+<link rel="stylesheet" href="css/style.css?v=ceddb685">
+
+</head>
+<body>
+<div id="land" role="dialog" aria-modal="true" aria-label="GeoTasvir" hidden>
+ <canvas id="lStars" aria-hidden="true"></canvas>
+ <header class="lTop">
+  <button class="lBrand" id="lHome" type="button" aria-label="GeoTasvir"><span class="lLogo" id="lLogo" aria-hidden="true"></span><b>GeoTasvir</b></button>
+  <nav class="lNav"><a href="#lFeat">Imkoniyatlar</a><a href="#lAbout">Sayt haqida</a></nav>
+  <select id="lLang" aria-label="Til"><option value="uz">O'zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select>
+ </header>
+ <section class="lHero">
+  <div class="lGlobeWrap"><canvas id="lGlobe" aria-label="Yer atrofida orbita bo'ylab uchayotgan sun'iy yo'ldoshlar" role="img"></canvas></div>
+  <div class="lText">
+   <div class="lKick">Bepul · o'qish va ilmiy tadqiqot uchun</div>
+   <h1>Xaritadan aniq, koordinatali rasm</h1>
+   <p class="lLead">Esri va Wayback suratlari, Sentinel, Landsat, radar va relyef ma'lumotlari. Hududni belgilang — GeoTIFF qilib yuklab oling. O'rnatish shart emas.</p>
+   <button class="lPrimary" id="lOpen" type="button">Xaritani ochish <span aria-hidden="true">→</span></button>
+   <div class="lActs">
+    <button class="lAct" type="button" data-act="w1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span><b>Xaritadan rasm olish</b><small>Esri, Wayback → GeoTIFF</small></span></button>
+    <button class="lAct" type="button" data-act="w2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 7 4-4 4 4-4 4Z"/><path d="m3 17 4-4 4 4-4 4Z"/><path d="m10 10 4 4"/><path d="M8.5 15.5 15.5 8.5"/></svg><span><b>Sun'iy yo'ldosh ma'lumotlari</b><small>Sentinel, Landsat, radar, DEM</small></span></button>
+    <button class="lAct" type="button" data-act="w3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span><b>Faylimni ochish</b><small>SHP, KML, GeoJSON, loyiha</small></span></button>
+   </div>
+   <div class="lAuth" id="lAuth" hidden></div>
+  </div>
+ </section>
+ <section class="lSec" id="lFeat">
+  <h2>Imkoniyatlar</h2>
+  <div class="lGrid">
+   <div class="lCard"><b>Xarita → GeoTIFF</b><p>Esri World Imagery va 2014-yildan beri Esri Wayback arxivi. Koordinatalar piksel aniqligida saqlanadi.</p></div>
+   <div class="lCard"><b>Katta hududlar</b><p>Butun tumanni qismlarga bo'lib yuklash, mozaika (.vrt), to'xtab qolsa davom ettirish.</p></div>
+   <div class="lCard"><b>Kosmik suratlar</b><p>Sentinel-2, Landsat 8/9, Sentinel-1 radar: sana bo'yicha qidirish, chegara ichidagi bulut foizi, mozaika.</p></div>
+   <div class="lCard"><b>Relyef</b><p>Copernicus DEM 30 va 90 m: nishablik, ekspozitsiya, soya va gorizontallar.</p></div>
+   <div class="lCard"><b>Chegaralar va sana</b><p>Davlat, viloyat, tuman chegarasi bo'yicha kesish; Esri suratining aniq sanasi va aniqligi.</p></div>
+   <div class="lCard"><b>Dalada ishlash</b><p>Shape chizish va o'lchash, GPS bilan yurib chizish, oflayn xarita, PDF chop etish varag'i.</p></div>
+  </div>
+ </section>
+ <section class="lSec" id="lAbout">
+  <h2>Sayt haqida</h2>
+  <div class="lAuthor"><span class="lAv" aria-hidden="true">MU</span><div><small>Muallif</small><b class="notr">Mamajonov Umidjon</b><a class="notr" href="https://t.me/MamajonovUmidjon" target="_blank" rel="noopener">Telegram: @MamajonovUmidjon</a></div></div>
+  <div id="lAboutBody"></div>
+ </section>
+ <footer class="lFoot"><span>© 2026 GeoTasvir · notijorat loyiha</span><a class="notr" href="https://github.com/geotasvir/geotasvir.github.io" target="_blank" rel="noopener">GitHub</a><a class="notr" href="https://t.me/MamajonovUmidjon" target="_blank" rel="noopener">Telegram</a><span class="lCred">Yer surati: NASA Blue Marble</span></footer>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gEarth" viewBox="0 0 48 48"><image href="data:image/webp;base64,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" width="48" height="48"/></symbol></svg>
+<div id="app">
+ <div class="mapwrap"><div id="map"></div><div id="coord">—</div>
+  <div id="srch"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="text" id="sq" placeholder="Joy nomi yoki koordinata" autocomplete="off" aria-label="Joy nomi yoki koordinata"><ul id="sr"></ul></div>
+  <button id="dBadge" type="button" style="display:none"></button>
+  <div id="pvC" style="display:none"><div class="pvH"><b id="pvT">Oldindan ko'rish</b><button class="btn" id="pvX" type="button" aria-label="Yopish">✕</button></div><div id="pvS" class="m"></div><label class="pvO">Shaffoflik <input type="range" id="pvO" min="20" max="100" value="100"></label></div>
+  <div id="nwP" style="display:none"><div class="nwH"><b>Yangi suratlar</b><button class="btn" id="nwX" type="button" aria-label="Yopish">✕</button></div>
+   <select id="nwY"><option value="2026">2026-yil suratlari</option><option value="2025">2025-yil</option><option value="2024">2024-yil</option><option value="12">Oxirgi 12 oy</option><option value="all">Hammasi — yil bo'yicha rang</option></select>
+   <label class="chk"><input type="checkbox" id="nwHi" checked> Faqat yuqori aniqlik (≤ 0,6 m)</label>
+   <div id="nwLg"></div><div id="nwS" class="m"></div>
+   <p class="note">Esri suratlarining haqiqiy olingan sanasi (metadata). Hududni bossangiz — sana, aniqlik; uni shape qilib eksport qilish mumkin.</p></div>
+  <div id="bCard" style="display:none"><div class="bt"><b id="bcN" class="notr"></b><small id="bcD"></small></div><button class="btn pri" id="bcAdd" type="button">Shape qilib qo'shish</button><button class="btn" id="bcX" type="button" aria-label="Yopish">✕</button></div>
+  <div id="mctl"><button id="mLoc" title="Mening joyim" aria-label="Mening joyim"><svg class="ti" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button><button id="mBnd" title="Chegaralar" aria-label="Chegaralar"><svg class="ti" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button><button id="mNew" title="Yangi suratlar (yil bo'yicha)" aria-label="Yangi suratlar"><svg class="ti" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></button><button id="mClr" title="Hammasini tozalash" aria-label="Hammasini tozalash"><svg class="ti" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button><button id="mPan" title="Panelni yig'ish" aria-label="Panelni yig'ish"><svg class="ti" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+ </div>
+ <aside id="panel">
+  <button id="grip" aria-label="Panelni ochish/yopish"><span></span></button>
+  <div class="head">
+   <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" ><defs><radialGradient id="lgcs" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#03122c" stop-opacity=".45"/></radialGradient></defs><g transform="translate(32 32) rotate(-22)"><path d="M30 0A30 8.5 0 0 0 -30 0" fill="none" stroke="var(--tq)" stroke-width="1.6" opacity=".55"/></g><use href="#gEarth" x="8" y="8" width="48" height="48"/><circle cx="32" cy="32" r="24" fill="url(#lgcs)"/><circle cx="32" cy="32" r="24.2" fill="none" stroke="#8fc3ff" stroke-width=".8" opacity=".6"/><g transform="translate(32 32) rotate(-22)"><path d="M-30 0A30 8.5 0 0 0 30 0" fill="none" stroke="var(--tq)" stroke-width="1.9" stroke-linecap="round"/><g transform="translate(24.5 5.4) rotate(25)"><rect x="-6.2" y="-1.6" width="4" height="3.2" rx=".5" fill="#1d4e9e"/><rect x="2.2" y="-1.6" width="4" height="3.2" rx=".5" fill="#1d4e9e"/><path d="M-2.2 0H2.2" stroke="#1d4e9e" stroke-width=".9"/><rect x="-1.8" y="-2.1" width="3.6" height="4.2" rx="1" fill="var(--tq)" stroke="var(--card)" stroke-width=".8"/></g></g></svg></span>
+   <b class="brand">GeoTasvir</b><small>xarita → aniq rasm</small>
+   <select id="lang" class="notr hsel" aria-label="Til / Язык / Language"><option value="uz">O‘zbek</option><option value="ru">Русский</option><option value="en">English</option></select>
+   <button class="btn hbtn" id="accB" aria-label="Akkaunt" title="Akkaunt" style="display:none"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+   <button class="btn hbtn" id="abB" aria-label="Sayt haqida" title="Sayt haqida"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="hl">Sayt haqida</span></button>
+  </div>
+  <nav class="tabs">
+   <button data-t="base" class="on"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/><path d="m2 18 10 5 10-5" opacity=".55"/></svg><span>Xarita</span></button>
+   <button data-t="shape"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7 11 3l9 5-2 10-9 3-5-7Z"/><circle cx="4" cy="7" r="1.6"/><circle cx="11" cy="3" r="1.6"/><circle cx="20" cy="8" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="9" cy="21" r="1.6"/><circle cx="4" cy="14" r="1.6"/></svg><span>Shape</span></button>
+   <button data-t="s2x"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 7 4-4 4 4-4 4Z"/><path d="m3 17 4-4 4 4-4 4Z"/><path d="m10 10 4 4"/><path d="M8.5 15.5 15.5 8.5"/><path d="M14 21a7 7 0 0 0 7-7" opacity=".6"/></svg><span>Kosmos</span></button>
+   <button data-t="exp"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg><span>Eksport</span></button>
+  </nav>
+
+  <div id="wel">
+   <div class="welx">
+    <svg viewBox="0 0 64 64" width="76" height="76" aria-hidden="true"><defs><radialGradient id="lgws" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#03122c" stop-opacity=".45"/></radialGradient></defs><g transform="translate(32 32) rotate(-22)"><path d="M30 0A30 8.5 0 0 0 -30 0" fill="none" stroke="var(--tq)" stroke-width="1.6" opacity=".55"/></g><use href="#gEarth" x="8" y="8" width="48" height="48"/><circle cx="32" cy="32" r="24" fill="url(#lgws)"/><circle cx="32" cy="32" r="24.2" fill="none" stroke="#8fc3ff" stroke-width=".8" opacity=".6"/><g transform="translate(32 32) rotate(-22)"><path d="M-30 0A30 8.5 0 0 0 30 0" fill="none" stroke="var(--tq)" stroke-width="1.9" stroke-linecap="round"/><g transform="translate(24.5 5.4) rotate(25)"><rect x="-6.2" y="-1.6" width="4" height="3.2" rx=".5" fill="#1d4e9e"/><rect x="2.2" y="-1.6" width="4" height="3.2" rx=".5" fill="#1d4e9e"/><path d="M-2.2 0H2.2" stroke="#1d4e9e" stroke-width=".9"/><rect x="-1.8" y="-2.1" width="3.6" height="4.2" rx="1" fill="var(--tq)" stroke="var(--card)" stroke-width=".8"/></g></g></svg>
+    <h2>Xush kelibsiz</h2>
+    <p class="wsub">Hududni belgilang, manbani tanlang — koordinatali rasm yoki ma'lumotni yuklab oling.</p>
+    <div class="wflow" aria-hidden="true"><span>Chizing</span><i></i><span>Tanlang</span><i></i><span>Yuklab oling</span></div>
+    <button class="wbtn" id="w1"><svg class="ti" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span><b>Xaritadan rasm olish</b><small>Esri, Wayback suratini GeoTIFF qilib</small></span></button>
+    <button class="wbtn" id="w2"><svg class="ti" viewBox="0 0 24 24"><path d="m13 7 4-4 4 4-4 4Z"/><path d="m3 17 4-4 4 4-4 4Z"/><path d="m10 10 4 4"/><path d="M8.5 15.5 15.5 8.5"/></svg><span><b>Sun'iy yo'ldosh ma'lumotlari</b><small>Sentinel, Landsat, radar, relyef</small></span></button>
+    <button class="wbtn" id="w3"><svg class="ti" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span><b>Faylimni ochish</b><small>SHP, KML, GeoJSON yoki loyiha</small></span></button>
+    <button class="wlink" id="w4">Hammasini o'zim ko'raman</button>
+   </div>
+  </div>
+  <section class="sec on" id="t-base">
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/><path d="m2 18 10 5 10-5" opacity=".55"/></svg><span>Asos xarita</span></h3>
+   <label class="f vh" for="bm">Asos xarita</label>
+   <select id="bm"></select>
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="opG" type="button" style="flex:1">Google Maps'da ochish ↗</button><button class="btn" id="opB" type="button" style="flex:1">Bing'da ochish ↗</button></div>
+   <p class="note" style="margin:6px 0 0">Yangiroq surat bormi — solishtirish uchun shu joy yangi oynada ochiladi.</p>
+   <label class="chk" style="margin-top:10px"><input type="checkbox" id="lblC"> Nomlar va yo'llar (Esri)</label>
+   <p class="ngs" id="bmNo" style="display:none">⚠ Bu manba faqat ko'rish uchun — yuklab olish uchun Esri World Imagery'ni tanlang.</p>
+   <label class="chk" style="margin-top:12px"><input type="checkbox" id="bndC"> Davlat, viloyat va tuman chegaralarini ko'rsatish</label>
+   <div id="cuBox" style="display:none">
+    <label class="f" for="cu">XYZ manzil ({x} {y} {z}, ixtiyoriy {s} {-y} {q})</label>
+    <input type="text" id="cu" placeholder="https://.../{z}/{x}/{y}.png">
+   </div>
+   <div id="wbBox" style="display:none">
+    <label class="f" for="wbSel">Esri Wayback relizi (sana)</label>
+    <select id="wbSel"><option value="">Yuklanmoqda…</option></select>
+    <p class="note">Har bir reliz — Esri sun'iy yo'ldosh xaritasining o'sha sanadagi holati (2014-yildan). Hamma joyda har relizda yangi surat bo'lmaydi: sanalarni almashtirib solishtiring.</p>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" id="swC"> Ikki sanani solishtirish (pardani suring)</label>
+    <div id="swBox" style="display:none">
+     <label class="f" for="swSel">O'ng tomondagi sana</label>
+     <select id="swSel"><option value="">Yuklanmoqda…</option></select>
+     <p class="note">Chap tomonda — yuqorida tanlangan sana, o'ng tomonda — shu sana. Xaritadagi oq chiziqni suring.</p>
+    </div>
+   </div>
+   <div id="nlBox" style="display:none">
+    <div class="row"><div><label class="f" for="nlD">Sana</label><input type="date" id="nlD" min="2012-01-19"></div><div><label class="f" for="nlS">Sun'iy yo'ldosh</label><select id="nlS"><option value="SNPP">Suomi NPP</option><option value="NOAA20">NOAA-20</option><option value="NOAA21">NOAA-21</option></select></div></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="nlP" type="button" style="flex:1">◀ Oldingi kun</button><button class="btn" id="nlN" type="button" style="flex:1">Keyingi kun ▶</button></div>
+    <p class="note">NASA Black Marble: oy nuri va atmosfera ta'siri tuzatilgan kunlik tungi chiroqlar (500 m). Bulutli kechalar bo'sh chiqadi — boshqa sanani tanlang. Yangi kunlar taxminan 1–2 oy kechikib chiqadi — sana avtomatik eng oxirgi mavjud kunga qo'yiladi.</p>
+   </div>
+   <div id="s2Box" style="display:none">
+    <div class="row"><div><label class="f" for="s2a">Dan</label><input type="text" id="s2a" placeholder="2025-04-01"></div><div><label class="f" for="s2b">Gacha</label><input type="text" id="s2b" placeholder="2025-09-30"></div></div>
+    <div class="row"><div><label class="f" for="s2c">Bulut, % gacha</label><input type="number" id="s2c" value="20" min="0" max="100"></div>
+     <div><label class="f" for="s2r">Ko'rinish</label><select id="s2r"><option value="tc">Tabiiy rang</option><option value="ndvi">NDVI</option><option value="fc">NIR soxta rang (8-4-3)</option><option value="ag">Qishloq xo'jaligi (11-8-2)</option></select></div></div>
+    <button class="btn big" id="s2Go">Ekrandagi hudud uchun suratlarni qidirish</button>
+    <ul class="fl" id="s2L"></ul>
+    <p class="note">Manba: Copernicus Sentinel-2 L2A, Microsoft Planetary Computer orqali. Aniqlik 10 m (zoom 14–15 yetarli). Bitta surat ba'zan hududni to'liq qoplamaydi — boshqa sanani tanlang.</p>
+   </div>
+   <p class="note" id="dynL" style="display:none;font-weight:600;color:var(--acc)"></p>
+   <details class="adv"><summary>Qo'shimcha sozlamalar<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <label class="f" for="mz">Manbaning maks. zoomi</label>
+   <input type="number" id="mz" min="1" max="23">
+   <label class="f" for="go">Koordinataga o'tish (kenglik, uzunlik)</label>
+   <div class="row"><input type="text" id="go" placeholder="40.3792, 71.7643"><button class="btn" id="goB" style="flex:none">O'tish</button></div>
+   <button class="btn" id="loc" style="width:100%;margin-top:12px">Mening joyim</button>
+   <div class="info" id="zinfo"></div>
+   <p class="note">Rasm Web Mercator (EPSG:3857) koordinatalarida saqlanadi — ArcGIS Pro, QGIS, Google Earth uni o'z joyiga avtomatik qo'yadi.</p>
+   </details>
+   </div>
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Surat sanasi</span></h3>
+   <button class="btn" id="dC" style="width:100%">Ekran markazidagi surat qachon olingan?</button>
+   <label class="chk"><input type="checkbox" id="dClk" checked> Xaritani bosganda sanani ko'rsatish</label>
+   <label class="chk"><input type="checkbox" id="dFp"> Suratlar sanasini xaritada ko'rsatish (qaysi joy qaysi yilniki)</label>
+   <div class="info" id="dLeg" style="display:none"></div>
+   <div class="info" id="dInfo" style="display:none"></div>
+   <p class="note">Aniq sana, sensor va aniqlik Esri World Imagery va Wayback uchun chiqadi.</p>
+   </div>
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 18Z"/><path d="M12 11v5m-2-2 2 2 2-2"/></svg><span>Oflayn xarita</span></h3>
+   <p class="note" style="margin-top:0">Dalaga chiqishdan oldin hududni yuklab oling — keyin internetsiz ham ko'rinadi va eksport qilinadi.</p>
+   <label class="chk"><input type="radio" name="om" value="shape" checked> Shape'lar hududi</label>
+   <label class="chk"><input type="radio" name="om" value="view"> Ekrandagi hudud</label>
+   <div class="row"><div><label class="f" for="oz0">Zoom dan</label><input type="number" id="oz0" min="1" max="21"></div><div><label class="f" for="oz1">gacha</label><input type="number" id="oz1" min="1" max="21"></div></div>
+   <div class="info" id="oInfo"></div>
+   <div class="ngb" id="oNo" style="display:none"><b>⚠ </b>Google va Bing — faqat ko'rish uchun. Ulardan yuklab olib bo'lmaydi (foydalanish shartlari). Yuklab olish uchun Esri World Imagery'ni tanlang — ko'pincha surat bir xil.<button class="btn pri ngSw" type="button">Esri World Imagery'ga o'tish</button></div>
+   <button class="btn pri big" id="oGo">Oflayn uchun yuklab olish</button>
+   <button class="btn" id="oStop" style="display:none;width:100%;margin-top:8px;color:var(--bad)">To'xtatish</button>
+   <div id="oSt" style="font-size:14px;margin-top:8px"></div>
+   <label class="f">Saqlangan hududlar</label><ul class="fl" id="oList"></ul>
+   </div>
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>Loyiha</span></h3>
+   <p class="note" style="margin-top:0">Shape'lar, xarita va barcha sozlamalar bitta .geotasvir faylga — kompyuter va telefon o'rtasida ko'chirish uchun.</p>
+   <div class="row"><button class="btn" id="pSave">Loyihani saqlash</button><label class="btn" style="text-align:center;display:flex;align-items:center;justify-content:center">Loyihani ochish<input type="file" id="pOpen" accept=".geotasvir,.georasm,.json" style="display:none"></label></div>
+   </div>
+  </section>
+
+  <section class="sec" id="t-shape">
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7 11 3l9 5-2 10-9 3-5-7Z"/><circle cx="4" cy="7" r="1.6"/><circle cx="11" cy="3" r="1.6"/><circle cx="20" cy="8" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="9" cy="21" r="1.6"/><circle cx="4" cy="14" r="1.6"/></svg><span>Chizish va fayllar</span></h3>
+   <p class="note" style="margin-top:0">Chizish asboblari xaritaning chap tomonida: poligon, chiziq, to'rtburchak, nuqta, tahrirlash, kesish, o'chirish. Snapping yoqilgan.</p>
+   <label class="f" for="up">Fayl yuklash: SHP (.zip yoki .shp+.dbf+.prj), GeoJSON, KML, KMZ, GPX</label>
+   <input type="file" id="up" multiple accept=".zip,.shp,.dbf,.prj,.shx,.cpg,.geojson,.json,.kml,.kmz,.gpx,.geotasvir,.georasm">
+   <details class="adv"><summary>Yangi shape uslubi<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <div class="row">
+    <input type="color" id="sc" value="#ffde00" style="height:44px;flex:none;width:56px;border:1px solid var(--ln);border-radius:10px;padding:3px;background:var(--field)">
+    <input type="number" id="sw" value="3" min="1" max="20" title="Chiziq qalinligi">
+    <input type="number" id="so" value="0" min="0" max="1" step="0.05" title="To'ldirish shaffofligi">
+   </div>
+   <button class="btn" id="sAll" style="margin-top:8px;width:100%">Uslubni hamma shape'ga qo'llash</button>
+   </details>
+   <label class="chk"><input type="checkbox" id="oMask" checked> Shape ichi ochiq, tashqarisi xiralashtirilsin</label>
+   </div>
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Ro'yxat va yuklab olish</span></h3>
+   <label class="f">Shape'lar <span id="cnt"></span></label>
+   <ul class="fl" id="fl"></ul>
+   <label class="f">Shape'larni yuklab olish (WGS84)</label>
+   <div class="row"><button class="btn" id="vGj">GeoJSON</button><button class="btn" id="vKml">KML</button><button class="btn" id="vShp">SHP</button></div>
+   <button class="btn" id="clr" style="margin-top:8px;width:100%;color:var(--bad)">Hammasini o'chirish</button>
+   </div>
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg><span>GPS — dalada yurib chizish</span></h3>
+   <button class="btn big" id="gOn">GPS'ni yoqish</button>
+   <div class="info" id="gInfo">GPS o'chiq.</div>
+   <label class="chk"><input type="checkbox" id="gFol" checked> Xarita meni kuzatsin</label>
+   <button class="btn" id="gPt" style="width:100%;margin-top:6px">Turgan joyimga nuqta qo'yish (o'rtacha)</button>
+   <button class="btn pri" id="gRec" style="width:100%;margin-top:8px">Yurib chizishni boshlash</button>
+   <div class="row" id="gRecBox" style="display:none;margin-top:8px"><button class="btn" id="gP">Poligon qilish</button><button class="btn" id="gL">Chiziq qilish</button><button class="btn" id="gX" style="flex:none">✕</button></div>
+   <details class="adv"><summary>Aniqlik sozlamalari<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <div class="row"><div><label class="f" for="gLim">Aniqlik chegarasi, m</label><input type="number" id="gLim" value="15" min="1" max="100"></div><div><label class="f" for="gStep">Nuqtalar oralig'i, m</label><input type="number" id="gStep" value="3" min="1" max="100"></div></div>
+   </details>
+   <p class="note">Aniqlik chegarasidan yomon o'lchovlar tashlab yuboriladi. Telefon GPS'i odatda ±3–10 m. Ochiq osmon ostida yaxshiroq ishlaydi.</p>
+   </div>
+  </section>
+
+  <section class="sec" id="t-s2x">
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 7 4-4 4 4-4 4Z"/><path d="m3 17 4-4 4 4-4 4Z"/><path d="m10 10 4 4"/><path d="M8.5 15.5 15.5 8.5"/><path d="M14 21a7 7 0 0 0 7-7" opacity=".6"/></svg><span>Manba va hudud</span></h3>
+   <label class="f" for="xSrc" style="margin-top:0">Sun'iy yo'ldosh</label>
+   <select id="xSrc"></select>
+   <p class="note">Xom bandlar — zoomsiz, o'z aniqligida. Chegara: Shape bo'limidagi poligonlar; poligon bo'lmasa — ekrandagi hudud.</p>
+   <div class="info" id="xB"></div>
+   <div class="row" id="xDates"><div><label class="f" for="xa">Dan</label><input type="text" id="xa"></div><div><label class="f" for="xb">Gacha</label><input type="text" id="xb"></div><div id="xcBox"><label class="f" for="xc">Bulut % ≤</label><input type="number" id="xc" value="60" min="0" max="100"></div></div>
+   <button class="btn pri big" id="xGo">Suratlarni qidirish</button>
+   </div>
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/></svg><span>Topilgan suratlar</span></h3>
+   <div id="xS" class="note" style="font-size:14px"></div>
+   <div id="xDt"></div>
+   <button class="btn" id="xAuto" style="width:100%;margin-top:8px">Eng yaxshisini avtomatik tanlash</button>
+   <ul class="fl" id="xL"></ul>
+   </div>
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3 11 13"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg><span>Natija</span></h3>
+   <details class="adv" id="xBandsD"><summary>Bandlar<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <span id="xBandsL" hidden></span>
+   <div id="xBands" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div>
+   </details>
+   <label class="chk" id="xRgbL"><input type="checkbox" id="xRgb" checked> RGB tabiiy rang (8-bit, ArcGIS'da darhol rangli ochiladi)</label>
+   <label class="chk" id="xCompL"><input type="checkbox" id="xComp" checked> Kompozit — tanlangan bandlar bitta fayl, 10 m (birinchi 3 band: Qizil, Yashil, Ko'k)</label>
+   <label class="chk" id="xNdviBox"><input type="checkbox" id="xNdvi" checked> NDVI (float32, haqiqiy qiymatlar)</label>
+   <div id="xDemBox" style="display:none">
+    <label class="chk"><input type="checkbox" id="dSl" checked> Qiyalik (nishablik, gradus)</label>
+    <label class="chk"><input type="checkbox" id="dAs" checked> Yonbag'ir yo'nalishi (aspect, 0–360°)</label>
+    <label class="chk"><input type="checkbox" id="dHs" checked> Relyef soyasi (hillshade)</label>
+    <div class="row" style="align-items:flex-end"><label class="chk" style="flex:2"><input type="checkbox" id="dCo" checked style="flex:none"> Gorizontallar (SHP + GeoJSON), har</label><div><input type="number" id="dCi" value="10" min="1" max="500" aria-label="Gorizontal oralig'i, m"></div><span style="flex:none;padding-bottom:12px">m</span></div>
+    <p class="note">Copernicus DEM — DSM: dalada bu yer balandligi, bog' va qishloq ichida esa daraxt va uylar ham qo'shiladi. Gorizontallar 30 m to'rdan chiziladi, shuning uchun 5–10 m dan mayda oraliq ma'no bermaydi.</p>
+   </div>
+   <details class="adv"><summary>Bulut va kesish<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <div id="xCloudBox">
+   <label class="chk"><input type="checkbox" id="xScl" checked> <span id="xMaskL">SCL</span></label>
+   <label class="chk"><input type="checkbox" id="xCld" checked> Bulut, soya va sirrusni chiqarib tashlash</label>
+   </div>
+   <label class="chk" id="xFillL"><input type="checkbox" id="xFill" checked> Bulutsiz piksel bo'lmasa, eng kam bulutli suratdan to'ldirish</label>
+   <label class="chk"><input type="checkbox" id="xClip" checked> Chegara bo'yicha kesish (tashqarisi = 0)</label>
+   </details>
+   <div class="info" id="xEst"></div>
+   <button class="btn big" id="xPv" type="button" style="width:100%;margin-bottom:8px">Tanlanganlarni xaritada ko'rish (chegara ichida)</button>
+   <button class="btn pri big" id="xRun">Mozaika + kompozit → ZIP</button>
+   <button class="btn" id="xStop" style="display:none;width:100%;margin-top:10px;color:var(--bad)">To'xtatish</button>
+   <div class="bar" id="xBar"><i></i></div>
+   <div id="xSt" style="font-size:14px;margin-top:8px"></div>
+   <p class="note">Manbalar: Sentinel-2 — Element 84 Earth Search / AWS Open Data; Landsat 8/9 va Sentinel-1 RTC — Microsoft Planetary Computer. Hammasi bepul. Faqat chegara ichidagi qism yuklanadi.</p>
+   </div>
+   <div class="card" id="sgCard">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/><path d="M17 3v3M15.5 4.5h3" opacity=".6"/></svg><span>SDGSAT-1 tungi surat (10–40 m)</span></h3>
+    <p class="note" style="margin-top:0">SDGSAT-1 Glimmer suratlarini sdgsat.ac.cn saytidan o'zingiz yuklab olasiz (bepul, ro'yxatdan o'tish kerak). Keyin GeoTIFF faylni shu yerda oching: xaritada ko'rinadi, shape bo'yicha kesib saqlaysiz. Fayl kompyuteringizdan chiqmaydi.</p>
+    <a class="btn" href="https://www.sdgsat.ac.cn/" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">sdgsat.ac.cn — ro'yxatdan o'tish va yuklab olish ↗</a>
+    <label class="f" for="sgF">GeoTIFF fayl (.tif, .tiff)</label>
+    <input type="file" id="sgF" accept=".tif,.tiff,image/tiff">
+    <div class="info" id="sgI"></div>
+    <div id="sgCtl" style="display:none">
+     <label class="f" for="sgB">Ko'rsatish</label>
+     <select id="sgB"></select>
+     <label class="f" for="sgO">Shaffoflik</label>
+     <input type="range" id="sgO" min="0" max="100" value="100" style="width:100%">
+     <label class="chk"><input type="checkbox" id="sgV" checked> Xaritada ko'rsatish</label>
+     <label class="chk"><input type="checkbox" id="sgC" checked> Chegara bo'yicha kesish (tashqarisi = 0)</label>
+     <button class="btn" id="sgZ" type="button" style="width:100%;margin:6px 0 8px">Suratga yaqinlashish</button>
+     <button class="btn pri big" id="sgGo" type="button">Shape bo'yicha kesib GeoTIFF yuklash</button>
+     <p class="note">Asl piksel qiymatlari, kanallar va proyeksiya o'zgarmaydi. Shape bo'lmasa — ekrandagi hudud kesiladi.</p>
+    </div>
+   </div>
+  </section>
+
+  <section class="sec" id="t-exp">
+   <div class="ngb" id="exTop" style="display:none"><b>⚠ </b>Google va Bing — faqat ko'rish uchun. Ulardan yuklab olib bo'lmaydi (foydalanish shartlari). Yuklab olish uchun Esri World Imagery'ni tanlang — ko'pincha surat bir xil.<button class="btn pri ngSw" type="button">Esri World Imagery'ga o'tish</button></div>
+   <div id="expLogin" hidden><span>Yuklab olish uchun Google bilan kirish kerak bo'ladi.</span><button class="btn pri" id="expLoginB" type="button">Kirish</button></div>
+   <div class="info" id="rs" style="display:none"><div id="rsT"></div>
+    <div class="row" style="margin-top:8px"><button class="btn pri" id="rsB">Davom ettirish</button><button class="btn" id="rsX" style="flex:none">O'chirish</button></div></div>
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span>Hudud va aniqlik</span></h3>
+   <label class="chk"><input type="radio" name="md" value="all" checked> Barcha shape'lar chegarasi</label>
+   <label class="chk"><input type="radio" name="md" value="each"> Har bir poligon alohida rasm</label>
+   <label class="chk"><input type="radio" name="md" value="grid"> Katta hudud — qismlarga bo'lib (har biri alohida fayl)</label>
+   <div id="gBox" style="display:none;margin:-2px 0 8px 32px"><label class="f" for="gS" style="margin-top:0">Qism o'lchami</label><select id="gS"><option value="2">2 × 2 km</option><option value="3">3 × 3 km</option><option value="5" selected>5 × 5 km</option><option value="10">10 × 10 km</option></select></div>
+   <label class="chk"><input type="radio" name="md" value="view"> Ekrandagi ko'rinish</label>
+   <label class="chk"><input type="radio" name="md" value="frame"> Ramka <button class="btn" id="frB" style="margin-left:auto;min-height:36px;padding:6px 10px">Ramka chizish</button></label>
+   <label class="f" for="ez">Zoom (aniqlik)</label><select id="ez"></select>
+   <div class="info" id="xd" style="display:none"></div>
+   <div class="info" id="einfo"></div>
+   <details class="adv"><summary>Hajm kalkulyatori va chet<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <div class="scroll" id="etab"></div>
+   <label class="f" for="mg">Chet, %</label><input type="number" id="mg" value="5" min="0" max="200">
+   </details>
+   </div>
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span>Formatlar</span></h3>
+   <label class="chk"><input type="checkbox" id="fTifR"> GeoTIFF — asl plitkalar (eng tez, sifat 100% asl)</label>
+   <p class="note" id="fTifRn" style="display:none">Manbadan kelgan plitkalar qayta siqilmasdan GeoTIFF ichiga yoziladi — piksellar aynan asl holida, kompyuter deyarli yuklanmaydi. Bu rejimda shape chiziqlari va nomlar rasmga chizilmaydi; chegara bo'yicha kesish plitka darajasida (chet ~1 plitka, tashqarisi oq). Aniq kesish kerak bo'lsa: ArcGIS «Extract by Mask».</p>
+   <label class="chk"><input type="checkbox" id="fTif" checked> GeoTIFF siqilgan (JPEG) — kichik hajm</label>
+   <label class="chk"><input type="checkbox" id="fTifD"> GeoTIFF siqilmagan sifat (Deflate, shaffoflik bilan)</label>
+   <label class="chk"><input type="checkbox" id="fPng"> PNG + world file (.pgw, .prj)</label>
+   <label class="chk"><input type="checkbox" id="fJpg"> JPG + world file (.jgw, .prj)</label>
+   <label class="chk"><input type="checkbox" id="fWebp"> WebP + world file (.wld, .prj)</label>
+   <label class="chk"><input type="checkbox" id="fKmz"> KMZ (Google Earth uchun)</label>
+   <label class="f" for="crs">Koordinata tizimi</label>
+   <select id="crs"><option value="3857" selected>Web Mercator — EPSG:3857 (manbaning o'zi)</option><option value="auto">UTM — zona avtomatik (WGS 84)</option><option value="32640">UTM 40N — EPSG:32640 (Qoraqalpog'iston g'arbi)</option><option value="32641">UTM 41N — EPSG:32641 (Xorazm, Buxoro, Navoiy)</option><option value="32642">UTM 42N — EPSG:32642 (Samarqand, Toshkent, Farg'ona…)</option><option value="32643">UTM 43N — EPSG:32643 (Andijon sharqi)</option><option value="4326">WGS 84 — EPSG:4326 (gradus)</option><option value="gk">SK-42 (Pulkovo 1942) / Gauss-Kryuger — zona avtomatik</option><option value="28410">SK-42 GK 10-zona — EPSG:28410 (Qoraqalpog'iston)</option><option value="28411">SK-42 GK 11-zona — EPSG:28411 (Xorazm, Buxoro, Navoiy, Qashqadaryo)</option><option value="28412">SK-42 GK 12-zona — EPSG:28412 (Toshkent, Samarqand, Surxondaryo, Farg'ona, Namangan)</option><option value="28413">SK-42 GK 13-zona — EPSG:28413 (Andijon, Farg'ona sharqi)</option></select>
+   <p class="note" id="crsN">Rasm sayt ichida shu tizimga qayta proyeksiyalanadi — ArcGIS'da Project Raster shart emas. GeoTIFF, PNG/JPG/WebP (.prj bilan) va qismlar mozaikasi (.vrt) shu tizimda chiqadi; KMZ doim WGS 84. SK-42 uchun WGS 84 dan o'tkazish standart parametrlar bilan qilinadi (bir necha metr farq bo'lishi mumkin); kadastr mahalliy tizimlari (MSK) ochiq emas.</p>
+   </div>
+   <details class="card fold">
+    <summary class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14 16 9"/><path d="M4 18a9 9 0 1 1 16 0"/></svg><span>Yuklash</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <label class="f" for="spd">Yuklash tezligi</label>
+   <select id="spd"><option value="fast">Tez — yaxshi internet uchun</option><option value="mid" selected>O'rtacha — tavsiya</option><option value="safe">Ehtiyotkor — katta hudud, bloklanmaslik uchun</option></select>
+   <label class="f" for="pz">Bo'laklar orasida tanaffus, soniya</label>
+   <input type="number" id="pz" value="0" min="0" max="600">
+   <p class="note">Hudud kichik bo'laklarga bo'linib yuklanadi va oxirida bitta mozaika GeoTIFF bo'ladi. Katta hudud uchun 20–60 s tanaffus qo'ying. To'xtab qolsa, tayyor bo'laklar saqlanadi — "Davom ettirish" chiqadi.</p>
+   <p class="note">Sifat o'zgarmaydi, faqat tezlik. Kelmagan plitka 4 martagacha qayta so'raladi; manba to'xtatsa, sayt o'zi kutib davom etadi.</p>
+   </details>
+   <div class="card">
+    <h3 class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Rasmga</span></h3>
+   <p class="note">Rasm chegara bo'yicha kesiladi — tashqarisi shaffof bo'ladi (shape'lar hududi rejimida).</p>
+   <div class="ngb" id="exNo" style="display:none"><b>⚠ </b>Google va Bing — faqat ko'rish uchun. Ulardan yuklab olib bo'lmaydi (foydalanish shartlari). Yuklab olish uchun Esri World Imagery'ni tanlang — ko'pincha surat bir xil.<button class="btn pri ngSw" type="button">Esri World Imagery'ga o'tish</button></div>
+   <button class="btn pri big" id="ex">Rasmni yaratish va yuklab olish</button>
+   <div class="bar" id="bar"><i></i></div>
+   <button class="btn" id="stop" style="display:none;width:100%;margin-top:10px;color:var(--bad)">To'xtatish</button>
+   <div id="st"></div>
+   </div>
+   <details class="card fold">
+    <summary class="h3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span>Chop etish varag'i (PDF)</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <label class="f" for="prT">Sarlavha</label><input type="text" id="prT" placeholder="Masalan: Rishton tumani, 3-kontur">
+   <label class="f" for="prN">Izoh (ixtiyoriy)</label><input type="text" id="prN" placeholder="Tayyorlagan: …">
+   <div class="row"><div><label class="f" for="prP">Qog'oz</label><select id="prP"><option value="a4l">A4 albom</option><option value="a4p">A4 kitob</option><option value="a3l">A3 albom</option><option value="a3p">A3 kitob</option></select></div>
+    <div><label class="f" for="prD">Sifat</label><select id="prD"><option value="150">150 dpi</option><option value="200" selected>200 dpi</option><option value="300">300 dpi</option></select></div>
+    <div><label class="f" for="prF">Format</label><select id="prF"><option value="pdf">PDF</option><option value="png">PNG</option></select></div></div>
+   <label class="chk"><input type="radio" name="prm" value="shape" checked> Shape'lar hududi</label>
+   <label class="chk"><input type="radio" name="prm" value="view"> Ekrandagi hudud</label>
+   <label class="chk"><input type="checkbox" id="prShp" checked> Shape'lar va nomlari</label>
+   <label class="chk"><input type="checkbox" id="prLeg" checked> Shartli belgilar (nom, maydon)</label>
+   <label class="chk"><input type="checkbox" id="prGrid" checked> Koordinata belgilari (kenglik/uzunlik)</label>
+   <div class="ngb" id="prNo" style="display:none"><b>⚠ </b>Google va Bing — faqat ko'rish uchun. Ulardan yuklab olib bo'lmaydi (foydalanish shartlari). Yuklab olish uchun Esri World Imagery'ni tanlang — ko'pincha surat bir xil.<button class="btn pri ngSw" type="button">Esri World Imagery'ga o'tish</button></div>
+   <button class="btn pri big" id="prGo">Varaqni yaratish</button>
+   <div id="prSt" style="font-size:14px;margin-top:8px"></div>
+   </details>
+  </section>
+ </aside>
+</div>
+<div id="ab" role="dialog" aria-modal="true" aria-labelledby="abH" style="display:none">
+ <div class="abx">
+  <div class="row" style="align-items:flex-start"><h2 id="abH" style="margin:0;font-size:24px;line-height:1.15">Sayt haqida</h2><button class="btn" id="abX" style="flex:none" aria-label="Yopish">✕</button></div>
+  <p><b>GeoTasvir</b> — sun'iy yo'ldosh va aerofoto suratlarini koordinatalari saqlangan holda yuklab olish, dala konturlarini chizish va maydonini o'lchash, Sentinel-2, Sentinel-1 va Landsat xom bandlarini olish uchun bepul vosita.</p>
+  <div class="orn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><rect x="6" y="6" width="12" height="12" stroke="var(--acc)" stroke-width="1.5"/><rect x="6" y="6" width="12" height="12" stroke="var(--acc)" stroke-width="1.5" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2" fill="var(--tq)"/></svg></div>
+  <p class="abn">Sayt <b>notijorat</b> — faqat <b>o'quv va ilmiy-tadqiqot</b> maqsadlari uchun. Undan pul olinmaydi, reklama yo'q.</p>
+  <h3 class="h3" style="border:0;padding-top:0;margin-top:18px">Maxfiylik</h3>
+  <p class="note" id="pv0" style="font-size:15px">Chizgan shape'laringiz, loyihalaringiz va oflayn xaritalar faqat sizning brauzeringizda saqlanadi. Sayt hech qanday ma'lumotni serverga yubormaydi, ro'yxatdan o'tish yo'q.</p><p class="note" id="pv1" style="font-size:15px;display:none">Chizgan shape'laringiz, loyihalaringiz, oflayn xaritalar va yuklab olgan rasmlaringiz faqat sizning qurilmangizda qoladi — ular serverga yuborilmaydi. Fayl yuklab olish uchun Google akkaunt bilan kirasiz. Bunda faqat ismingiz, emailingiz, qachon kirganingiz va qanday fayl yuklaganingiz (turi, hajmi, manbasi, zoom va hududning taxminiy joyi, ~1 km aniqlikda) saqlanadi. Bu statistikani faqat sayt egasi ko'radi, u hech kimga berilmaydi.</p><p class="note" style="font-size:15px;margin-top:10px">Sayt manzili: <a class="notr" href="https://geotasvir.github.io/" target="_blank" rel="noopener">geotasvir.github.io</a> · <a class="notr" href="https://github.com/geotasvir/geotasvir.github.io" target="_blank" rel="noopener">GitHub</a></p>
+<p id="pvFb" style="display:none;margin-top:10px"><button class="btn" id="abFb" type="button">Taklif yoki xato yuborish</button></p>
+  <h3 class="h3" style="border:0;padding-top:0;margin-top:18px">Aniqlik haqida</h3>
+  <p class="note" style="font-size:15px">Eksport qilingan fayl manba xaritasining koordinatalarini piksel aniqligida saqlaydi. Lekin suratning o'zi yerdagi haqiqiy joydan bir necha metr siljigan bo'lishi mumkin (Esri uchun aniq qiymat "Surat sanasi"da ko'rsatiladi). Natijalar rasmiy kadastr yoki yuridik o'lchov o'rnini bosmaydi.</p>
+  <h3 class="h3" style="border:0;padding-top:0;margin-top:18px">Manbalar va ilmiy ishda iqtibos</h3>
+  <p class="note" style="font-size:15px">Maqola, dissertatsiya yoki hisobotda foydalangan manbangizni shunday ko'rsating. [YIL], [SANA] va [MANBA] o'rniga o'zingiznikini yozing — ular eksport ZIP'idagi INFO.txt da bor.</p>
+  <div class="cit"><b>Sentinel-2 (Copernicus)</b><div class="note" style="margin:2px 0 6px">Har qanday maqsad uchun bepul va ochiq (Copernicus ma'lumotlar siyosati).</div><div class="ct">Contains modified Copernicus Sentinel data [YIL], processed by GeoTasvir. Accessed via Element 84 Earth Search (AWS Open Data Registry).</div><button class="btn cp" type="button">Nusxa olish</button></div><div class="cit"><b>Sentinel-1 RTC (Copernicus)</b><div class="note" style="margin:2px 0 6px">Bepul va ochiq. Radar (RTC) mahsuloti Microsoft Planetary Computer orqali.</div><div class="ct">Contains modified Copernicus Sentinel data [YIL]. Sentinel-1 RTC accessed via Microsoft Planetary Computer.</div><button class="btn cp" type="button">Nusxa olish</button></div><div class="cit"><b>Landsat 8/9 (USGS)</b><div class="note" style="margin:2px 0 6px">To'liq ochiq, cheklovsiz.</div><div class="ct">Landsat 8/9 Collection 2 Level-2 data courtesy of the U.S. Geological Survey, accessed via Microsoft Planetary Computer.</div><button class="btn cp" type="button">Nusxa olish</button></div><div class="cit"><b>Esri World Imagery / Wayback</b><div class="note" style="margin:2px 0 6px">Notijorat, o'quv va tadqiqot uchun mualliflik yozuvi bilan.</div><div class="ct">Esri World Imagery ([MANBA, masalan Maxar], acquired [SANA]). Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community.</div><button class="btn cp" type="button">Nusxa olish</button></div><div class="cit"><b>EOX Sentinel-2 cloudless</b><div class="note" style="margin:2px 0 6px">2018-yildan keyingi yillar — faqat notijorat (CC BY-NC-SA 4.0); 2016 — CC BY 4.0.</div><div class="ct">Sentinel-2 cloudless [YIL] — https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data [YIL]).</div><button class="btn cp" type="button">Nusxa olish</button></div><div class="cit"><b>OpenStreetMap / OpenTopoMap</b><div class="note" style="margin:2px 0 6px">Ochiq (ODbL / CC-BY-SA), mualliflik yozuvi bilan.</div><div class="ct">© OpenStreetMap contributors; OpenTopoMap (CC-BY-SA).</div><button class="btn cp" type="button">Nusxa olish</button></div>
+  <p style="margin-top:16px"><button class="btn" id="welAgain">Boshlang'ich ekranni ko'rsatish</button></p>
+  <p class="note">Xarita kutubxonalari: Leaflet, Leaflet-Geoman, geotiff.js, proj4js, JSZip, shpjs, togeojson (ochiq kodli).</p>
+ </div>
+</div>
+<div id="lgD" class="dlg" role="dialog" aria-modal="true" aria-labelledby="lgH"><div class="abx">
+ <div class="row" style="align-items:flex-start"><h2 id="lgH">Kirish</h2><button class="btn dX" type="button" style="flex:none" aria-label="Yopish">✕</button></div>
+ <p style="margin-top:12px">Fayl yuklab olish uchun akkaunt bilan kiring. Bu bepul va faqat bir marta qilinadi — keyingi safar sayt sizni taniydi.</p>
+ <button class="btn pri big gbtn" id="gIn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg><span>Google bilan kirish</span></button>
+ <p class="note" style="margin-top:14px">Saqlanadigan ma'lumot: ismingiz, emailingiz va yuklab olgan fayllaringiz ro'yxati (fayl nomi, manba, zoom, sana va hududning taxminiy joyi, ~1 km aniqlikda). Bu faqat sayt statistikasi uchun. Chizgan shape va rasmlaringizning o'zi serverga yuborilmaydi.</p>
+ <p class="note" id="lgE" style="color:var(--bad)"></p>
+</div></div>
+<div id="accD" class="dlg" role="dialog" aria-modal="true" aria-labelledby="acH"><div class="abx">
+ <div class="row" style="align-items:flex-start"><h2 id="acH">Akkaunt</h2><button class="btn dX" type="button" style="flex:none" aria-label="Yopish">✕</button></div>
+ <div style="display:flex;gap:14px;align-items:center;margin-top:14px"><span id="acAv"></span><div style="min-width:0"><b id="acN" class="notr"></b><div class="note notr" id="acE" style="margin:2px 0 0;overflow-wrap:anywhere"></div></div></div>
+ <p class="abn" id="acC" style="margin-top:14px"></p>
+ <button class="btn" id="acFb" type="button" style="width:100%;margin-top:6px">Taklif yoki xato yuborish</button>
+ <button class="btn pri" id="acSt" type="button" style="width:100%;margin-top:8px;display:none">Statistika</button>
+ <button class="btn" id="acOut" type="button" style="width:100%;margin-top:8px">Chiqish</button>
+</div></div>
+<div id="fbD" class="dlg" role="dialog" aria-modal="true" aria-labelledby="fbH"><div class="abx">
+ <div class="row" style="align-items:flex-start"><h2 id="fbH">Taklif yuborish</h2><button class="btn dX" type="button" style="flex:none" aria-label="Yopish">✕</button></div>
+ <p class="note" style="margin-top:10px">Saytni yaxshilash uchun fikringizni yozing: nima yoqdi, nima yetishmayapti, qayerda xato chiqdi.</p>
+ <select id="fbT" aria-label="Turi"><option value="taklif">Taklif</option><option value="xato">Xato</option><option value="savol">Savol</option></select>
+ <textarea id="fbX" rows="6" maxlength="3000" placeholder="Fikringizni shu yerga yozing…"></textarea>
+ <button class="btn pri" id="fbGo" type="button" style="width:100%">Yuborish</button>
+ <p class="note" id="fbS"></p>
+</div></div>
+<div id="stD" class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="stH"><div class="abx">
+ <div class="row" style="align-items:flex-start"><h2 id="stH">Statistika</h2><div class="acts"><button class="btn" id="stR" type="button">Yangilash</button><button class="btn" id="stCsv" type="button">CSV</button><button class="btn dX" type="button" style="flex:none" aria-label="Yopish">✕</button></div></div>
+ <p class="note" id="stU" style="margin-top:6px"></p>
+ <div class="kpis" id="stK"></div>
+ <h3 class="h3">So'nggi 30 kun</h3>
+ <div class="stc"><div><div class="note" style="margin:0 0 4px">Yuklab olingan fayllar, kuniga</div><div id="stC1"></div></div><div><div class="note" style="margin:0 0 4px">Yangi foydalanuvchilar, kuniga</div><div id="stC2"></div></div></div>
+ <div class="stc"><div><h3 class="h3">Nima yuklab olinmoqda</h3><div class="hbars" id="stTy"></div></div><div><h3 class="h3">Xarita manbalari</h3><div class="hbars" id="stSr"></div></div></div>
+ <h3 class="h3">Takliflar <span class="tag" id="stFbN"></span></h3><div id="stFb"></div>
+ <h3 class="h3">Foydalanuvchilar</h3><p class="note" style="margin-top:0">Foydalanuvchini bosing — u nimalarni yuklab olgani ko'rinadi.</p><div style="overflow:auto"><table class="sttb" id="stTb"></table></div>
+ <div id="stUd"></div>
+</div></div>
+<div id="toast"></div>
+
+<script src="libs/leaflet.js"></script>
+<script src="libs/leaflet-geoman.min.js"></script>
+<script src="libs/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/shpjs@4.0.4/dist/shp.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mapbox/togeojson@0.16.2/togeojson.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/proj4@2.11.0/dist/proj4.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+<script src="js/app.js?v=6c4c5e51"></script>
+</body>
+</html>
