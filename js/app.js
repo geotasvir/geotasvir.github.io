@@ -1930,7 +1930,7 @@ function landAuth(){const box=$('#lAuth'),ex=$('#expLogin');const A=window.grAcc
 /* ===== Akkaunt, statistika va takliflar (Firebase) =====
    Sozlash: Firebase konsolidagi "SDK setup and configuration" -> Config qiymatlarini GR_FB ga,
    statistikani ko'radigan email(lar)ni GR_ADMINS ga yozing. Bo'sh qolsa, sayt avvalgidek akkauntsiz ishlaydi. */
-const GR_FB={apiKey:"AIzaSyCzBLATDNDO9sKhfgCUsWFSFTc5o4RZRkE",authDomain:"georasm-fd3c2.firebaseapp.com",projectId:"georasm-fd3c2",appId:"1:399462710325:web:8191b87e2575c2d1f3457c"};
+const GR_FB={apiKey:"AIzaSyCy7AjLnXPdAgr0t3UL_ONIuKyGo4JJI2Y",authDomain:"geotasvir-uz.firebaseapp.com",projectId:"geotasvir-uz",appId:"1:844107660873:web:976d9f590a4e919a690998"};
 const GR_ADMINS=["umidjonmamajonov1125@gmail.com"];
 (()=>{
 const ON=!!(GR_FB.apiKey&&GR_FB.projectId);
