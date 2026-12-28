@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GeoTasvir Namuna — dalada nuqta va rasm yig'ish</title>
+<meta name="description" content="Dalada namuna nuqtalarini yig'ish: GPS, atribut, rasm. Internetsiz ishlaydi, SHP, CSV, GeoJSON va KMZ yuklaydi. Bepul.">
+<link rel="canonical" href="https://geotasvir.github.io/namuna/">
+<meta name="theme-color" content="#163d7d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Namuna">
+<link rel="stylesheet" href="../libs/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top"><b id="ttl">Namuna</b><button id="gps" type="button" aria-label="Mening joyim"><i></i><span>GPS o'chiq</span></button></header>
+<main>
+ <section id="v-map" class="on">
+  <div id="map"></div>
+  <div id="cross" hidden aria-hidden="true"></div>
+  <button id="lay" class="mb" type="button" aria-label="Xarita turini almashtirish"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></button>
+  <button id="loc" class="mb" type="button" aria-label="Mening joyimga o'tish"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <div id="warn" hidden></div>
+  <div id="act"><button id="addG" class="pri" type="button">Turgan joyimga nuqta</button><button id="addM" type="button">Xaritadan</button></div>
+  <div id="actM" hidden><button id="mOk" class="pri" type="button">Shu yerga qo'yish</button><button id="mNo" type="button">Bekor qilish</button></div>
+ </section>
+ <section id="v-list"><div class="in"><h1>Nuqtalar</h1><div id="sum"></div><ul id="lst"></ul></div></section>
+ <section id="v-out"><div class="in"><h1>Yuklash</h1><div id="outI"></div>
+  <label for="prj">Ish nomi (fayl nomida turadi)</label><input id="prj" type="text" maxlength="40" placeholder="Masalan: Andijon bug'doy" autocomplete="off">
+  <button id="oZip" class="pri wide" type="button">ZIP yuklash: SHP, CSV, GeoJSON, rasmlar</button>
+  <button id="oKmz" class="wide" type="button">Google Earth uchun KMZ</button>
+  <button id="oShr" class="wide" type="button" hidden>Faylni yuborish</button>
+  <p id="outS" role="status"></p>
+  <p class="nt">Nuqta va rasmlar faqat shu telefonda turadi, serverga ketmaydi. Har kuni ish oxirida ZIP'ni yuklab oling: brauzer xotirasi tozalansa, ma'lumot tiklanmaydi.</p>
+  <h2>Yangi ish</h2><p class="nt">Hamma nuqta va rasmni o'chirib, noldan boshlaydi. Ustunlar qoladi.</p><button id="wipe" class="wide bad" type="button">Hammasini o'chirish</button></div></section>
+ <section id="v-set"><div class="in"><h1>Sozlash</h1>
+  <h2>Ustunlar</h2><p class="nt">Har bir nuqtada shu savollar chiqadi. Birinchi ro'yxatli ustun xaritada rangni belgilaydi.</p><div id="flds"></div>
+  <button id="fAdd" class="wide" type="button">Ustun qo'shish</button>
+  <h2>Internetsiz xarita</h2><p class="nt">Xarita bo'limida kerakli hududni ekranga keltiring, keyin shu tugmani bosing. Ko'rilgan joylar ham o'zi saqlanib boradi.</p>
+  <button id="off" class="wide" type="button">Ekrandagi hududni saqlash</button><p id="offS" role="status"></p>
+  <div id="insB"><h2>Telefonga o'rnatish</h2><p class="nt" id="insT">Android: brauzer menyusi ⋮ → «Bosh ekranga qo'shish». iPhone: Safari'da ulashish belgisi → «На экран Домой».</p><button id="ins" class="wide pri" type="button" hidden>Telefonga o'rnatish</button></div>
+  <h2>Ilova haqida</h2><p class="nt">GeoTasvir Namuna, muallif Mamajonov Umidjon. Bepul, o'qish va ilmiy tadqiqot uchun. Xarita: Esri World Imagery (Esri, Maxar, Earthstar Geographics), © OpenStreetMap contributors. <a href="../">GeoTasvir sayti</a></p></div></section>
+</main>
+<nav id="nav"><button data-v="map" class="on" type="button"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg>Xarita</button><button data-v="list" type="button"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Nuqtalar <em id="cnt"></em></span></button><button data-v="out" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Yuklash<i id="dot" hidden></i></span></button><button data-v="set" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Sozlash</button></nav>
+<div id="shB" hidden><div id="sh" role="dialog" aria-modal="true" aria-labelledby="shT" tabindex="-1">
+ <div class="shH"><b id="shT"></b><button id="shX" type="button" aria-label="Yopish">✕</button></div>
+ <div class="shC"><div id="shP"></div><button id="same" type="button">Oldingi nuqtadagidek to'ldirish</button><div id="shF"></div>
+ <h2>Rasmlar</h2><div id="phs"></div><div class="two"><label class="btn" for="cam">Rasm olish</label><label class="btn" for="gal">Galereyadan</label></div>
+ <input id="cam" class="vh" type="file" accept="image/*" capture="environment"><input id="gal" class="vh" type="file" accept="image/*" multiple>
+ <div id="edB"><button id="shGo" type="button">Xaritada ko'rsatish</button><button id="shD" class="bad" type="button">Nuqtani o'chirish</button></div></div>
+ <div class="shB"><button id="shS" class="pri wide" type="button">Saqlash</button></div></div></div>
+<div id="big" hidden><img alt="Nuqta rasmi"><div class="two"><button id="bigD" class="bad" type="button">Rasmni o'chirish</button><button id="bigX" type="button">Yopish</button></div></div>
+<div id="toast" role="status"></div>
+<script src="../libs/leaflet.js"></script><script src="../libs/jszip.min.js"></script><script src="app.js"></script>
+</body>
+</html>
