@@ -434,7 +434,8 @@ $('#up').onchange=e=>{const files=[...e.target.files];e.target.value='';openFile
   if(ents.some(x=>x.isDirectory)){toast('Papka o\'qilmoqda…');Promise.all(ents.map(x=>readEntry(x,''))).then(a=>{const fs=a.flat();if(fs.length)openFiles(fs);else toast('Papka bo\'sh');});}
   else if(files.length)openFiles(files);});
  window.addEventListener('dragend',hide);}
-const dl=(blob,name)=>{try{window.grTrack&&grTrack(name,blob.size);}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),Math.max(120000,blob.size/1048576*2000));};
+/* pub — statistikaga yoziladigan nom: shape nomi serverga yuborilmasligi uchun hududsiz */
+const dl=(blob,name,pub)=>{try{window.grTrack&&grTrack(pub||name,blob.size);}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),Math.max(120000,blob.size/1048576*2000));};
 const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());};
 $('#vGj').onclick=()=>dl(new Blob([JSON.stringify(fc())],{type:'application/geo+json'}),'shapes_'+stamp()+'.geojson');
 $('#vKml').onclick=()=>dl(new Blob([toKml(fc())],{type:'application/vnd.google-earth.kml+xml'}),'shapes_'+stamp()+'.kml');
@@ -1263,6 +1264,9 @@ $('#sgGo').onclick=async()=>{const S=SG,btn=$('#sgGo');if(!S)return toast('Avval
  }catch(err){console.error(err);toast('Kesib bo\'lmadi: '+(err.message||err),6000);}finally{btn.disabled=false;btn.textContent=old;}};
 let xStop=false;$('#xStop').onclick=()=>{xStop=true;$('#xSt').textContent='To\'xtatilmoqda…';};
 $('#xRun').onclick=()=>xRunDo();
+/* fayl nomi: hudud_sana_manba, masalan Sirdaryo_viloyati_2026-12-20_Sentinel2. Hudud — shape nomi; ArcGIS yoqtirmaydigan belgilar olib tashlanadi */
+const fnPart=s=>String(s||'').replace(/['‘’ʻʼ`´]/g,'').replace(/[^\p{L}\p{N}-]+/gu,'_').slice(0,32).replace(/^_+|_+$/g,'');
+function xRegion(){const n=layers().filter(isPoly).map(l=>fnPart(l.feature&&l.feature.properties&&l.feature.properties.name)).filter(Boolean),u=[...new Set(n)];return !u.length?'':u.length===1?u[0]:`${u[0]}_va_yana_${u.length-1}_ta`;}
 async function xRunDo(opt={}){
  if(xBusy)return;if(SRC[src].dem){const S=SRC[src],Ss=xScenes.filter(s=>s.sel);if(!X||!Ss.length)return toast('Avval suratlarni qidirib, kamida bittasini belgilang');
   const st=$('#xSt'),bar=$('#xBar');xBusy=true;xStop=false;$('#xRun').disabled=true;$('#xStop').style.display='block';bar.style.display='block';
@@ -1278,7 +1282,7 @@ async function xRunDo(opt={}){
   const r0=await openTiff(await signed(Ss[0].A[bands[0][1]],S.coll)),[ox0,oy0]=r0.getOrigin();const B=xBoundary(ox0,oy0);
   /* katta hudud (viloyat) — ichkarida ~30 km li bo'laklarda ishlanadi (brauzer xotirasi yetadi), natija esa bitta butun GeoTIFF */
   const gF=B.grid(B.R0),C=B.R0>=30?2048:3072,multi=gF.W>C*1.3||gF.H>C*1.3,CW=multi?C:gF.W,CH=multi?C:gF.H,ncx=Math.ceil(gF.W/CW),ncy=Math.ceil(gF.H/CH);
-  const base=`${{s2:'Sentinel2',l89:'Landsat89',s1:'Sentinel1'}[src]}_${opt.tag||xOne()||$('#xa').value+'_'+$('#xb').value}`,chunks=[];
+  const dts=[...new Set(Ss.map(s=>s.d))].sort(),reg0=xRegion(),bare=`${opt.tag||(dts.length>1?dts[0]+'_'+dts[dts.length-1]:dts[0])}_${{s2:'Sentinel2',l89:'Landsat89',s1:'Sentinel1'}[src]}`,base=(reg0?reg0+'_':'')+bare,chunks=[];
   for(let cy=0;cy<ncy;cy++)for(let cx=0;cx<ncx;cx++){const Bc=subB(B,cx*CW,cy*CH,Math.min(CW,gF.W-cx*CW),Math.min(CH,gF.H-cy*CH));if(clip&&multi&&!Bc.maskRes(Math.max(60,S.L)).some(v=>v))continue;chunks.push({Bc,sf:'',cx,cy});}
   if(multi&&gF.W*gF.H>2.5e10)throw new Error('Hudud juda katta — kichikroq hudud tanlang yoki 30 m manbani ishlating');
   if(!chunks.length)throw new Error('Chegara ichida ma\'lumot yo\'q');
@@ -1287,7 +1291,7 @@ async function xRunDo(opt={}){
   for(let ci=0;ci<chunks.length;ci++){const{Bc,sf,cx:tcx,cy:tcy}=chunks[ci],zip=new JSZip(),gFc=Bc.grid(B.R0),gM=S.mask?Bc.grid(S.mask.res):null,keep={},MK=new Map();let pickF=null;
    const meta=r=>({epsg:B.epsg,x0:Bc.X0,y1:Bc.Y1,res:r,nodata:0}),qn=multi?` [qism ${ci+1}/${chunks.length}]`:'';
    const mkOf=async s=>{if(!gM)return null;if(MK.has(s))return MK.get(s);let m=null;try{m=await readOnGrid(await signed(s.A[S.mask.key],S.coll),s.epsg,gM);}catch(e){console.error(e);}MK.set(s,m);return m;};
-   const put=async(name,arrs,res,bps,fmt,nd,ext)=>{const g=Bc.grid(res);
+   const put=async(name,arrs,res,bps,fmt,nd,ext)=>{const g=Bc.grid(res);name=name.replace(/[^/]*$/,m=>base+'_'+m);
     if(multi){const TW=Math.round(CW*B.R0/res);await bigTile(BIG,name,arrs,g,TW,TW,tcx,tcy,ncx,ncy,bps,fmt,nd,ext,{epsg:B.epsg,x0:B.X0,y1:B.Y1});return;}
     zip.file(folder+name+sf+'.tif',await tiffStrips(arrs,g.W,g.H,bps,fmt,{...meta(res),...(ext||{})}));reg(name,res,arrs.length,fmt===3?'Float32':bps===8?'Byte':'UInt16',nd,Bc);prods[name].parts[prods[name].parts.length-1].f=name+sf+'.tif';};
    for(const[bn,key,res]of bands){const g=Bc.grid(res),n=g.W*g.H,m=maskAt(Bc,res,clip),A=S.f32?Float32Array:Uint16Array,out=new A(n),pick=new Uint8Array(n).fill(255),fb=new A(n),fbs=new Uint8Array(n).fill(255),fm=gM?res/gM.res:1;
@@ -1308,7 +1312,7 @@ async function xRunDo(opt={}){
    if(S.f32){const vv=keep.VV,vh=keep.VH,db=a=>{const o=new Float32Array(a.length);for(let i=0;i<a.length;i++)o[i]=a[i]>0?10*Math.log10(a[i]):0;return o;};
     const dv=vv&&db(vv),dh=vh&&db(vh);if(dv)await put('VV_dB_10m',[dv],10,32,3,0);if(dh)await put('VH_dB_10m',[dh],10,32,3,0);
     if($('#xComp').checked&&dv&&dh){const rt=new Float32Array(dv.length);for(let i=0;i<rt.length;i++)rt[i]=dv[i]&&dh[i]?dv[i]-dh[i]:0;st.textContent='Kompozit yozilmoqda…'+qn;await put('kompozit_dB_VV-VH-farq_10m',[dv,dh,rt],10,32,3,0);}}
-   else if($('#xComp').checked&&ks.length){st.textContent=`Kompozit yozilmoqda (${ks.length} band, ${B.R0} m)…${qn}`;await put(`kompozit_${B.R0}m_${ks.join('-')}`,ks.map(k=>keep[k]),B.R0,16,1,0,hasRGB?{photo:2}:null);}
+   else if($('#xComp').checked&&ks.length){st.textContent=`Kompozit yozilmoqda (${ks.length} band, ${B.R0} m)…${qn}`;await put(`kompozit_${B.R0}m_${ks.length>6?ks.length+'band':ks.join('-')}`,ks.map(k=>keep[k]),B.R0,16,1,0,hasRGB?{photo:2}:null);}
    if(ndvi&&keep[S.ndvi[0]]&&keep[S.ndvi[1]]){st.textContent='NDVI hisoblanmoqda…'+qn;const N8=keep[S.ndvi[0]],R4=keep[S.ndvi[1]],nd=new Float32Array(R4.length).fill(-9999);
     for(let i=0;i<nd.length;i++){const p=pickF?pickF[i]:255;if(p===255||!R4[i]||!N8[i])continue;const s=Ss[p],rr=S.ref(R4[i],s),nn=S.ref(N8[i],s),sm=rr+nn;if(sm>0)nd[i]=(nn-rr)/sm;}
     await put(`NDVI_${B.R0}m`,[nd],B.R0,32,3,-9999,{nodata:-9999});}
@@ -1320,7 +1324,7 @@ async function xRunDo(opt={}){
    if(!multi)last=zip;}
   const zip=last||new JSZip(),fo=folder;
   zip.file(fo+'chegara.geojson',JSON.stringify({type:'FeatureCollection',features:B.polys.map(p=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:p}}))}));
-  zip.file(fo+'INFO.txt',trS([`GeoTasvir — ${S.n}`,`Manba: ${S.pc?'Microsoft Planetary Computer':'Element 84 Earth Search / AWS Open Data'} · kolleksiya ${S.coll}`,`Davr: ${opt.tag?opt.tag+' (umumiy qidiruv '+$('#xa').value+' … '+$('#xb').value+')':$('#xa').value+' … '+$('#xb').value}`,
+  zip.file(fo+'INFO.txt',trS([`GeoTasvir — ${S.n}`,...(reg0?[`Hudud: ${reg0.replace(/_/g,' ')}`]:[]),`Manba: ${S.pc?'Microsoft Planetary Computer':'Element 84 Earth Search / AWS Open Data'} · kolleksiya ${S.coll}`,`Davr: ${opt.tag?opt.tag+' (umumiy qidiruv '+$('#xa').value+' … '+$('#xb').value+')':$('#xa').value+' … '+$('#xb').value}`,
    `Ishlatilgan sanalar: ${[...new Set(Ss.map(s=>s.d))].sort().join(', ')}`,`${$('#xS').innerText.split('\n').slice(0,2).join(' · ')}`,
    `Koordinata tizimi: WGS 84 / UTM, EPSG:${B.epsg}. To'r surat to'riga moslangan (resampling yo'q; boshqa UTM zonadagi sahna qayta proyeksiyalanadi).`,S.info,`0 = nodata${S.ndvi?'; NDVI nodata = −9999 (float32)':''}.`,
    S.mask?`Mozaika: suratlar chegaradagi bulut foizi bo'yicha tartiblangan; har pikselga birinchi bulutsiz qiymat${cld?' (bulut/soya/sirrus chiqarib tashlangan)':''}${fill?'; bulutsizi bo\'lmasa — eng kam bulutlisidan':''}.`:'Mozaika: eng yangi sana birinchi.',
@@ -1328,12 +1332,12 @@ async function xRunDo(opt={}){
    ...Ss.map((s,i)=>`${i+1}. ${s.id} · ${s.d} · ${s.tag} · EPSG:${s.epsg}${S.mask?` · chegarada bulut ${((s.bc??0)*100).toFixed(1)}% · qoplash ${((s.cov??0)*100).toFixed(0)}%`:''}${s.off?' · OFFSET: DN−1000':''}`),
    ``,src==='l89'?'Landsat ma\'lumotlari: U.S. Geological Survey (ochiq).':`Contains modified Copernicus Sentinel data ${new Date().getFullYear()}.`,`Yaratilgan: ${new Date().toLocaleString()}`].join('\n')));
   let blob;const fn=base+'.zip';
-  if(multi){const ent=[];for(const nm of Object.keys(BIG)){const P=BIG[nm],g=B.grid(P.res);st.textContent=`Bitta GeoTIFF yig'ilmoqda: ${nm.replace(/^bandlar\//,'')}…`;ent.push([fo+nm+'.tif',await bigTiff(P,g.W,g.H)]);}
+  if(multi){const ent=[];for(const nm of Object.keys(BIG)){const P=BIG[nm],g=B.grid(P.res);st.textContent=`Bitta GeoTIFF yig'ilmoqda: ${nm.replace(/^bandlar\//,'').replace(base+'_','')}…`;ent.push([fo+nm+'.tif',await bigTiff(P,g.W,g.H)]);}
    for(const f of Object.values(zip.files))if(!f.dir)ent.push([f.name,await f.async('uint8array')]);
    const totB=ent.reduce((a,e)=>a+(e[1].size||e[1].length||0),0);
    blob=await zipStore(ent,x=>{st.textContent=`ZIP yig'ilmoqda… ${Math.round(x/totB*100)}%`;});}
   else{st.textContent='ZIP yig\'ilmoqda…';blob=await zip.generateAsync({type:'blob',compression:'STORE'});}
-  dl(blob,fn);bar.firstChild.style.width='100%';
+  dl(blob,fn,bare+'.zip');bar.firstChild.style.width='100%';
   st.innerHTML=`Tayyor: ${esc(fn)} — ${fmtMB(blob.size/1048576)}.`+(multi?` Har bir mahsulot — bitta butun GeoTIFF${blob.size>4e9?' (katta fayllar BigTIFF)':''}.`:'');
  }catch(e){console.error(e);st.innerHTML='<span class="warn">'+esc(e.message||String(e))+(/fetch|network|Failed/i.test(e.message||'')?' — tarmoq yoki manba ruxsat bermadi; keyinroq urinib ko\'ring.':'')+'</span>';}
  finally{xBusy=false;$('#xRun').disabled=false;$('#xStop').style.display='none';setTimeout(()=>bar.style.display='none',2500);}}
@@ -1633,24 +1637,24 @@ async function runDem(S,Ss,st,bar){
   for(let i=0;i<n;i++)if(z[i]===ND&&m[i]){const v=sr[i];if(v===v&&v>-1000&&v<9000)z[i]=v;}}
  let cnt=0,mn=1e9,mx=-1e9,sum=0;for(let i=0;i<n;i++)if(z[i]!==ND){cnt++;sum+=z[i];if(z[i]<mn)mn=z[i];if(z[i]>mx)mx=z[i];}
  if(!cnt)throw new Error('Chegara ichida DEM qiymati topilmadi');
- const folder=`DEM_${S.key}_${res}m/`,zip=new JSZip(),meta={epsg:B.epsg,x0:B.X0,y1:B.Y1,res,nodata:ND},P=proj4(utmDef(B.epsg),'EPSG:4326');
- st.textContent='Balandlik yozilmoqda…';zip.file(folder+`balandlik_${res}m.tif`,await tiffStrips([z],g.W,g.H,32,3,meta));
+ const bare=`DEM_${S.key}_${res}m`,reg0=xRegion(),base=(reg0?reg0+'_':'')+bare,folder=base+'/',zip=new JSZip(),meta={epsg:B.epsg,x0:B.X0,y1:B.Y1,res,nodata:ND},P=proj4(utmDef(B.epsg),'EPSG:4326');
+ st.textContent='Balandlik yozilmoqda…';zip.file(folder+`${base}_balandlik_${res}m.tif`,await tiffStrips([z],g.W,g.H,32,3,meta));
  const D=demDeriv(z,g.W,g.H,res,ND);
- if($('#dSl').checked){st.textContent='Qiyalik hisoblanmoqda…';zip.file(folder+`qiyalik_gradus_${res}m.tif`,await tiffStrips([D.sl],g.W,g.H,32,3,meta));}
- if($('#dAs').checked)zip.file(folder+`yonbagir_yonalishi_${res}m.tif`,await tiffStrips([D.as],g.W,g.H,32,3,meta));
- if($('#dHs').checked)zip.file(folder+`relyef_soyasi_${res}m.tif`,await tiffStrips([D.hs],g.W,g.H,8,1,{...meta,nodata:0}));
+ if($('#dSl').checked){st.textContent='Qiyalik hisoblanmoqda…';zip.file(folder+`${base}_qiyalik_gradus_${res}m.tif`,await tiffStrips([D.sl],g.W,g.H,32,3,meta));}
+ if($('#dAs').checked)zip.file(folder+`${base}_yonbagir_yonalishi_${res}m.tif`,await tiffStrips([D.as],g.W,g.H,32,3,meta));
+ if($('#dHs').checked)zip.file(folder+`${base}_relyef_soyasi_${res}m.tif`,await tiffStrips([D.hs],g.W,g.H,8,1,{...meta,nodata:0}));
  let nC=0;const step=+$('#dCi').value||0;
  if($('#dCo').checked&&step>0){st.textContent='Gorizontallar chizilmoqda…';const fs=contours(z,g.W,g.H,B.X0,B.Y1,res,ND,step,p=>P.forward(p));nC=fs.length;
-  const fcc={type:'FeatureCollection',features:fs};zip.file(folder+`gorizontallar_${step}m.geojson`,JSON.stringify(fcc));
+  const fcc={type:'FeatureCollection',features:fs};zip.file(folder+`${base}_gorizontallar_${step}m.geojson`,JSON.stringify(fcc));
   const sets=toShpSets({type:'FeatureCollection',features:fs.map(f=>({...f,properties:{name:String(f.properties.elev)}}))});
-  sets.forEach(s=>{const nm=folder+`gorizontallar_${step}m`;zip.file(nm+'.shp',s.shp);zip.file(nm+'.shx',s.shx);zip.file(nm+'.dbf',s.dbf);zip.file(nm+'.prj',PRJ4326);zip.file(nm+'.cpg','UTF-8');});}
+  sets.forEach(s=>{const nm=folder+`${base}_gorizontallar_${step}m`;zip.file(nm+'.shp',s.shp);zip.file(nm+'.shx',s.shx);zip.file(nm+'.dbf',s.dbf);zip.file(nm+'.prj',PRJ4326);zip.file(nm+'.cpg','UTF-8');});}
  zip.file(folder+'chegara.geojson',JSON.stringify({type:'FeatureCollection',features:B.polys.map(p=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:p}}))}));
  zip.file(folder+'INFO.txt',trS([`GeoTasvir — ${S.n}`,`Manba: Microsoft Planetary Computer · kolleksiya ${S.coll}`,`Koordinata tizimi: WGS 84 / UTM, EPSG:${B.epsg}. Piksel: ${res} m (geografik to'rdan bilinear usulida qayta proyeksiyalangan).`,
   `Balandlik: metr, dengiz sathidan (EGM2008). Nodata = −9999. Bu DSM: daraxt va binolar balandligi ham kiradi.`,`Hudud bo'yicha: min ${mn.toFixed(1)} m · max ${mx.toFixed(1)} m · o'rtacha ${(sum/cnt).toFixed(1)} m.`,
   `qiyalik_gradus: nishablik, gradus (Horn usuli). yonbagir_yonalishi: 0–360° (0 = shimol, soat yo'nalishi bo'yicha; −1 = tekis). relyef_soyasi: quyosh azimuti 315°, balandligi 45°.`,
   nC?`gorizontallar: har ${step} m, ${nC} ta chiziq (WGS84, GeoJSON va SHP; elev/NAME ustunida balandlik).`:'',`Tayllar: ${Ss.map(s=>s.id).join(', ')}`,``,
   `Iqtibos: Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.`,`Yaratilgan: ${new Date().toLocaleString()}`].filter(Boolean).join('\n')));
- st.textContent='ZIP yig\'ilmoqda…';const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:1}});dl(blob,folder.slice(0,-1)+'.zip');bar.firstChild.style.width='100%';
+ st.textContent='ZIP yig\'ilmoqda…';const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:1}});dl(blob,base+'.zip',bare+'.zip');bar.firstChild.style.width='100%';
  st.textContent=`Tayyor: ${folder.slice(0,-1)}.zip — ${fmtMB(blob.size/1048576)}. Balandlik ${mn.toFixed(0)}–${mx.toFixed(0)} m${nC?`, ${nC} ta gorizontal`:''}.`;}
 
 /* --- soddalashtirish: kutib olish, ⓘ izohlar, joy qidiruvi, panel --- */
