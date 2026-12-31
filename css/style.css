@@ -182,12 +182,14 @@ button:focus-visible,.btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--
 /* phone: bottom sheet */
 @media(max-width:760px){
  #app{flex-direction:column}
- .mapwrap{height:auto}
+ .mapwrap{height:auto;isolation:isolate}/* xarita tugmalari ko'tarilgan panel ostida qoladi */
+ #panel.max{box-shadow:0 -4px 18px rgba(10,20,40,.18)}
  #panel{width:100%;height:50vh;border:0;border-top:1px solid var(--ln);transition:height .22s}
- /* yig'ilganda faqat tugma va bo'limlar qoladi, xarita qolgan ekranning hammasini oladi */
- #panel.min{height:100px}#panel.min>:not(#grip):not(.tabs){display:none!important}
- #grip{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;flex:none;border:0;background:none;color:var(--acc);font:600 14px Inter,sans-serif;padding:0;cursor:pointer;min-height:44px;touch-action:none}
- #grip svg{width:20px;height:20px}#panel.min #grip svg{transform:rotate(180deg)}#grip .gC,#panel.min #grip .gO{display:none}#panel.min #grip .gC{display:inline}
+ /* panel barmoq bilan tortiladi: min — faqat xarita va pastda tutqich, oddiy — yarmi, max — deyarli to'liq */
+ #panel{overflow:hidden}#panel.min{height:30px}#panel.max{height:88vh;height:88dvh}#panel.drag{transition:none}#panel.min>:not(#grip){display:none!important}
+ #grip{display:block;width:100%;flex:none;border:0;background:none;padding:0;height:30px;cursor:grab}
+ #grip span{display:block;width:60px;height:6px;border-radius:3px;background:var(--mut);margin:0 auto}
+ #grip,#panel .head,#panel .tabs{touch-action:none;user-select:none;-webkit-user-select:none}
  .head{padding:4px 14px 8px}
  .hl{display:none}.hbtn{padding:4px 9px!important}.brand{font-size:19px}.logo svg{width:34px;height:34px}
  .tabs{padding:0 4px}
