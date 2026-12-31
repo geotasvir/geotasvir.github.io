@@ -453,7 +453,19 @@ map.on('moveend',()=>{if($('#t-s2x').classList.contains('on')&&typeof xInfo==='f
 
 /* panel */
 $$('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='s2x')setTimeout(()=>xInfo(),0);$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.sec').forEach(s=>s.classList.toggle('on',s.id==='t-'+b.dataset.t));$('#panel').classList.remove('min');setTimeout(()=>map.invalidateSize(),250);});
-$('#grip').onclick=()=>{$('#panel').classList.toggle('min');setTimeout(()=>map.invalidateSize(),250);};
+/* telefonda panelni tortish: tutqich, sarlavha yoki bo'limlar qatoridan ushlanadi, xarita bo'shagan joyni darrov egallaydi */
+const pSet=k=>{const p=$('#panel');p.classList.remove('min','max','drag');if(k)p.classList.add(k);p.style.height='';setTimeout(()=>map.invalidateSize({pan:false}),250);};
+$('#grip').onclick=()=>pSet($('#panel').classList.contains('min')?'':'min');
+{const p=$('#panel'),H=()=>$('#app').clientHeight;let y0=null,h0=0,on=false,ly=0,lt=0,v=0,raf=0,skip=false;
+ const st=e=>{if(innerWidth>760||e.touches.length>1)return;y0=ly=e.touches[0].clientY;lt=e.timeStamp;h0=p.offsetHeight;on=false;v=0;skip=false;};
+ const mv=e=>{if(y0===null)return;const y=e.touches[0].clientY;if(!on){if(Math.abs(y-y0)<7)return;on=true;p.classList.remove('min','max');p.classList.add('drag');}
+  if(e.cancelable)e.preventDefault();const dt=e.timeStamp-lt;if(dt>0){v=(y-ly)/dt;ly=y;lt=e.timeStamp;}
+  p.style.height=Math.max(30,Math.min(H()*.88,h0-(y-y0)))+'px';if(!raf)raf=requestAnimationFrame(()=>{raf=0;map.invalidateSize({pan:false,animate:false});});};
+ const en=e=>{if(y0===null)return;y0=null;if(!on)return;on=false;skip=true;setTimeout(()=>skip=false,350);if(e.cancelable)e.preventDefault();
+  const h=p.offsetHeight,S=[[30,'min'],[H()*.5,''],[H()*.88,'max']];let k;
+  if(Math.abs(v)>.35)k=v>0?[...S].reverse().find(q=>q[0]<h)||S[0]:S.find(q=>q[0]>h)||S[2];else k=S.reduce((a,b)=>Math.abs(b[0]-h)<Math.abs(a[0]-h)?b:a);
+  p.classList.remove('drag');p.offsetHeight;p.style.height=k[0]+'px';setTimeout(()=>pSet(k[1]),230);};
+ ['#grip','#panel .head','#panel .tabs'].forEach(q=>{const x=$(q);x.addEventListener('touchstart',st,{passive:true});x.addEventListener('touchmove',mv,{passive:false});x.addEventListener('touchend',en);x.addEventListener('touchcancel',en);x.addEventListener('click',e=>{if(skip){e.preventDefault();e.stopPropagation();}},true);});}
 
 /* export */
 const mode=()=>$$('input[name=md]').find(r=>r.checked).value;
